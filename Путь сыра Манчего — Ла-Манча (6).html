@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Путь сыра Манчего — Ла-Манча</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cellar-top: #2b1d12;
+      --bg-cellar-mid: #3a2618;
+      --bg-cellar-bottom: #1d130b;
+      --card-cream: #fdf6e9;
+      --card-border: #e3cfa8;
+      --accent-gold: #d48224;
+      --accent-terracotta: #b8532a;
+      --wood-top: #9d653a;
+      --wood-front: #683d1e;
+      --wood-shadow: #341b0a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(255, 206, 120, 0.14) 0%, rgba(255, 185, 80, 0.04) 36%, transparent 65%),
+        linear-gradient(180deg, var(--bg-cellar-top) 0%, var(--bg-cellar-mid) 50%, var(--bg-cellar-bottom) 100%);
+      min-height: 100vh;
+      color: #311f13;
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .cream-card {
+      background: linear-gradient(180deg, #fffaf1 0%, var(--card-cream) 100%);
+      border: 1px solid var(--card-border);
+      box-shadow:
+        0 24px 52px rgba(0, 0, 0, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .scene-window {
+      position: relative;
+      background: radial-gradient(circle at 50% 35%, #5c3b24 0%, #311d11 72%, #22130a 100%);
+      box-shadow:
+        inset 0 6px 22px rgba(0, 0, 0, 0.52),
+        0 8px 20px rgba(45, 24, 10, 0.18);
+      transition: background 0.45s ease;
+    }
+
+    .scene-window.brine-scene {
+      background: radial-gradient(circle at 50% 30%, #2f5e6e 0%, #1d3c47 68%, #132930 100%);
+    }
+
+    .scene-window.cellar-glow {
+      background: radial-gradient(circle at 50% 42%, #744926 0%, #382112 68%, #22130a 100%);
+    }
+
+    .cellar-halo {
+      position: absolute;
+      width: 240px;
+      height: 170px;
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(255, 214, 128, 0.28) 0%, rgba(255, 188, 78, 0.08) 52%, transparent 75%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+
+    .wood-shelf {
+      position: relative;
+      height: 22px;
+      width: 88%;
+      max-width: 340px;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #b07345 0%, var(--wood-top) 38%, var(--wood-front) 100%);
+      box-shadow:
+        inset 0 2px 3px rgba(255, 232, 196, 0.35),
+        inset 0 -3px 5px rgba(34, 16, 6, 0.55),
+        0 10px 20px rgba(0, 0, 0, 0.45);
+      margin-top: -12px;
+      z-index: 1;
+    }
+
+    .wood-shelf::after {
+      content: '';
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: -6px;
+      height: 6px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(180deg, #4b2b16 0%, var(--wood-shadow) 100%);
+    }
+
+    .timing-track {
+      position: relative;
+      height: 38px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #392315 0%, #573722 100%);
+      box-shadow:
+        inset 0 3px 9px rgba(0, 0, 0, 0.58),
+        0 2px 0 rgba(255, 255, 255, 0.4);
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .target-zone {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      border-radius: 9999px;
+      background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%);
+      box-shadow:
+        0 0 14px rgba(74, 222, 128, 0.55),
+        inset 0 2px 3px rgba(255, 255, 255, 0.45);
+      will-change: left;
+    }
+
+    .slider-marker {
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 10px;
+      margin-left: -5px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, #fffdf6 0%, #f5d183 55%, #d18d22 100%);
+      border: 1.5px solid #593513;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.48);
+      will-change: left;
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #e09632 0%, var(--accent-gold) 100%);
+      color: #fffaf0;
+      border: none;
+      box-shadow:
+        0 6px 18px rgba(180, 105, 23, 0.36),
+        inset 0 1px 0 rgba(255, 238, 200, 0.45);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .btn-terracotta {
+      background: linear-gradient(180deg, #c96236 0%, #9b3f1d 100%);
+      color: #fffaf2;
+      border: none;
+      box-shadow:
+        0 6px 16px rgba(155, 63, 29, 0.32),
+        inset 0 1px 0 rgba(255, 224, 202, 0.35);
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+
+    .btn-terracotta:hover {
+      filter: brightness(1.06);
+    }
+
+    .btn-terracotta:active {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .fade-slide {
+      animation: fadeSlide 0.35s ease-out;
+    }
+
+    @keyframes popScale {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    .pop-scale {
+      animation: popScale 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes steamRise {
+      0% { opacity: 0; transform: translateY(6px); }
+      40% { opacity: 0.7; }
+      100% { opacity: 0; transform: translateY(-14px); }
+    }
+
+    .steam-line {
+      animation: steamRise 2.4s ease-in-out infinite;
+    }
+
+    .steam-line.delay-1 { animation-delay: 0.8s; }
+    .steam-line.delay-2 { animation-delay: 1.6s; }
+
+    @keyframes bubbleFloat {
+      0% { opacity: 0.2; transform: translateY(6px) scale(0.85); }
+      50% { opacity: 0.9; }
+      100% { opacity: 0.15; transform: translateY(-16px) scale(1.1); }
+    }
+
+    .brine-bubble {
+      animation: bubbleFloat 2.6s ease-in-out infinite;
+    }
+
+    .brine-bubble.delay-1 { animation-delay: 0.7s; }
+    .brine-bubble.delay-2 { animation-delay: 1.4s; }
+    .brine-bubble.delay-3 { animation-delay: 2.0s; }
+
+    @keyframes sparkleOut {
+      0% { opacity: 0; transform: translate(0, 0) scale(0.4) rotate(0deg); }
+      25% { opacity: 1; }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(1.15) rotate(60deg); }
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 13px;
+      height: 13px;
+      pointer-events: none;
+      animation: sparkleOut 0.85s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-4 sm:p-6">
+  <main class="w-full max-w-xl">
+    <div class="cream-card rounded-3xl p-5 sm:p-8 relative overflow-hidden">
+
+      <!-- 1. Верхняя шапка -->
+      <header class="text-center mb-4">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-100 border border-amber-300/80 text-amber-900 text-[11px] sm:text-xs font-bold tracking-wider uppercase mb-2.5">
+          <span>ЛА-МАНЧА • ИСПАНИЯ</span>
+        </div>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-[#311f13] leading-tight">
+          Путь сыра Манчего
+        </h1>
+        <p class="text-xs sm:text-sm text-[#6e5037] mt-1">
+          От овечьего молока до выдержанной головки
+        </p>
+      </header>
+
+      <!-- 2. Стартовый экран (чистый, без картинки сыра) -->
+      <section id="intro-screen" class="fade-slide text-center">
+        <div class="bg-[#f5ead4]/90 border border-[#dac196] rounded-2xl p-4 sm:p-5 mb-5 text-center space-y-2">
+          <h2 class="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#b8532a]">
+            СЫРОВАРНЯ В ЛА-МАНЧЕ
+          </h2>
+          <p class="text-sm sm:text-base text-[#4a321f] leading-relaxed">
+            После того как ты загнал овец породы манчега в загон, пора заглянуть на местную сыроварню. Тебе предстоит узнать секрет рецепта настоящего сыра Манчего — от тёплого овечьего молока до выдержанной головки в погребе.
+          </p>
+        </div>
+
+        <div class="flex justify-center">
+          <button id="start-btn" type="button" class="btn-primary w-full sm:w-auto min-w-[240px] px-8 py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+            Начать приготовление
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. Игровой экран -->
+      <section id="game-screen" class="hidden">
+        <!-- Прогресс -->
+        <div class="mb-4 px-1">
+          <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-[#6a4c33] mb-1.5">
+            <span id="step-counter">Шаг 1 из 8</span>
+            <span id="step-category" class="px-2.5 py-0.5 rounded-full bg-[#efe1c8] border border-[#dcc39a] text-[#593a21]">
+              Сыроварня
+            </span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#e4d2b4] overflow-hidden shadow-inner">
+            <div id="progress-bar" class="h-full rounded-full transition-all duration-500 ease-out"
+                 style="width: 12.5%; background: linear-gradient(90deg, #566b30 0%, #d89228 65%, #b8532a 100%);"></div>
+          </div>
+        </div>
+
+        <!-- Окно сцены с SVG-иллюстрацией -->
+        <div id="scene-frame" class="scene-window rounded-2xl p-4 sm:p-6 mb-4 flex flex-col items-center justify-center min-h-[210px] sm:min-h-[235px] overflow-hidden">
+          <div id="sparkles-layer" class="absolute inset-0 pointer-events-none z-20"></div>
+          <div id="stage-illustration" class="relative z-10 w-full flex items-center justify-center"></div>
+          <div id="shelf-container" class="wood-shelf hidden"></div>
+        </div>
+
+        <!-- Заголовок и описание этапа -->
+        <div class="text-center mb-4 px-1">
+          <h2 id="stage-title" class="font-display text-xl sm:text-2xl font-bold text-[#311f13] mb-1.5">
+            1. Нагрев молока (35 °C)
+          </h2>
+          <p id="stage-desc" class="text-sm text-[#5e432d] leading-relaxed">
+            Молоко нагревают и охлаждают до 35 °C перед внесением закваски и сычужного фермента.
+          </p>
+        </div>
+
+        <!-- Интерактивная шкала-слайдер -->
+        <div id="timing-track" class="timing-track w-full mb-3.5" role="button" tabindex="0" aria-label="Шкала этапа">
+          <div id="target-zone" class="target-zone" style="left: 38%; width: 24%;"></div>
+          <div id="slider-marker" class="slider-marker" style="left: 10%;"></div>
+        </div>
+
+        <!-- Короткий статус над кнопкой -->
+        <div class="text-center min-h-[28px] mb-3.5 flex items-center justify-center">
+          <span id="feedback-text" class="text-sm sm:text-base font-semibold text-[#6c4f37]">
+            Останови бегунок в зелёной зоне!
+          </span>
+        </div>
+
+        <!-- Кнопки управления -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button id="stop-btn" type="button" class="btn-primary w-full sm:w-auto min-w-[230px] px-7 py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+            Остановить бегунок
+          </button>
+          <button id="next-btn" type="button" class="btn-primary hidden w-full sm:w-auto min-w-[230px] px-7 py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+            Следующий этап →
+          </button>
+          <button id="retry-btn" type="button" class="btn-terracotta hidden w-full sm:w-auto min-w-[230px] px-7 py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+            Попробовать снова
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Финальный экран -->
+      <section id="end-screen" class="hidden fade-slide text-center">
+        <div class="scene-window cellar-glow rounded-2xl p-5 sm:p-6 mb-4 flex flex-col items-center justify-center min-h-[205px] overflow-hidden">
+          <div class="cellar-halo"></div>
+          <div id="victory-cheese" class="relative z-10 w-full flex items-center justify-center"></div>
+          <div class="wood-shelf"></div>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 border border-emerald-300 text-emerald-800 text-xs font-bold uppercase tracking-wide mb-2">
+          <span>МАСТЕР-СЫРОВАР ЛА-МАНЧИ</span>
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#311f13] mb-3">
+          Готово! Настоящий сыр Манчего
+        </h2>
+
+        <div class="text-left bg-[#f5ead4]/90 border border-[#dac196] rounded-2xl p-4 sm:p-5 space-y-2.5 text-sm text-[#4a321f] leading-relaxed mb-5">
+          <p>
+            <strong>Сыр Манчего (Queso Manchego)</strong> делают в регионе Кастилия — Ла-Манча исключительно из молока овец породы манчега.
+          </p>
+          <p class="font-semibold text-[#2f1d10]">
+            Степени выдержки:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Semicurado (от 30 дней)</strong> — полувыдержанный, нежный и золотистый.</li>
+            <li><strong>Curado (от 3 месяцев)</strong> — выдержанный, с более глубоким янтарным цветом и насыщенным вкусом.</li>
+            <li><strong>Viejo (от 6 месяцев)</strong> — старый, с тёмно-охристой корочкой, ярким ореховым вкусом и крошливой текстурой.</li>
+          </ul>
+          <p>
+            Знаменитый зигзагообразный узор <strong>«эспарта» («ёлочка»)</strong> на корке исторически оставляли формы, сплетённые из травы эспарто.
+          </p>
+        </div>
+
+        <button id="restart-btn" type="button" class="btn-primary w-full sm:w-auto min-w-[230px] px-8 py-3.5 rounded-2xl font-bold text-base cursor-pointer">
+          Пройти ещё раз
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // --- SVG-иллюстрации этапов ---
+      function getMilkPotSVG() {
+        return `
+          <svg viewBox="0 0 280 160" class="w-full max-w-[260px] h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.42)]">
+            <g stroke="rgba(255,244,224,0.65)" stroke-width="3" fill="none" stroke-linecap="round">
+              <path class="steam-line" d="M108 42 C102 28, 114 20, 108 8" />
+              <path class="steam-line delay-1" d="M138 40 C132 26, 144 18, 138 6" />
+              <path class="steam-line delay-2" d="M168 42 C162 28, 174 20, 168 8" />
+            </g>
+            <rect x="40" y="74" width="22" height="12" rx="6" fill="#9a6439" />
+            <rect x="218" y="74" width="22" height="12" rx="6" fill="#9a6439" />
+            <defs>
+              <linearGradient id="potGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8d99a4" />
+                <stop offset="35%" stop-color="#d5dde4" />
+                <stop offset="70%" stop-color="#b4c0ca" />
+                <stop offset="100%" stop-color="#7c8791" />
+              </linearGradient>
+            </defs>
+            <path d="M56 64 L56 122 C56 138 92 146 140 146 C188 146 224 138 224 122 L224 64 Z" fill="url(#potGrad)" />
+            <ellipse cx="140" cy="64" rx="84" ry="18" fill="#cbd3da" />
+            <ellipse cx="140" cy="64" rx="76" ry="13" fill="#fffaf0" />
+            <g transform="translate(178, 22) rotate(16)">
+              <rect x="-5" y="0" width="10" height="48" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+              <rect x="-2" y="18" width="4" height="28" rx="2" fill="#dc2626" />
+              <circle cx="0" cy="48" r="8" fill="#dc2626" stroke="#991b1b" stroke-width="1.5" />
+              <line x1="5" y1="18" x2="10" y2="18" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round" />
+            </g>
+            <rect x="108" y="96" width="64" height="24" rx="12" fill="#fbf3e1" stroke="#c39850" stroke-width="1.4" />
+            <text x="140" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5e3d1e">35 °C</text>
+          </svg>
+        `;
+      }
+
+      function getCurdSVG() {
+        return `
+          <svg viewBox="0 0 280 160" class="w-full max-w-[260px] h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.42)]">
+            <rect x="40" y="74" width="22" height="12" rx="6" fill="#9a6439" />
+            <rect x="218" y="74" width="22" height="12" rx="6" fill="#9a6439" />
+            <defs>
+              <linearGradient id="potGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#8d99a4" />
+                <stop offset="35%" stop-color="#d5dde4" />
+                <stop offset="70%" stop-color="#b4c0ca" />
+                <stop offset="100%" stop-color="#7c8791" />
+              </linearGradient>
+            </defs>
+            <path d="M56 64 L56 122 C56 138 92 146 140 146 C188 146 224 138 224 122 L224 64 Z" fill="url(#potGrad2)" />
+            <ellipse cx="140" cy="64" rx="84" ry="18" fill="#cbd3da" />
+            <ellipse cx="140" cy="64" rx="76" ry="13" fill="#f7eed3" />
+            <g fill="#fff8df" stroke="#d9c38c" stroke-width="1">
+              <rect x="82" y="57" width="12" height="9" rx="2" />
+              <rect x="98" y="55" width="13" height="10" rx="2" />
+              <rect x="116" y="59" width="12" height="9" rx="2" />
+              <rect x="134" y="55" width="13" height="10" rx="2" />
+              <rect x="152" y="58" width="12" height="9" rx="2" />
+              <rect x="169" y="56" width="12" height="9" rx="2" />
+              <rect x="108" y="64" width="11" height="8" rx="2" />
+              <rect x="142" y="65" width="11" height="8" rx="2" />
+            </g>
+            <g transform="translate(184, 18) rotate(24)">
+              <rect x="-3" y="0" width="6" height="44" rx="3" fill="#8b5a2b" />
+              <ellipse cx="0" cy="48" rx="16" ry="7" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" />
+              <circle cx="-6" cy="48" r="1.6" fill="#64748b" />
+              <circle cx="0" cy="48" r="1.6" fill="#64748b" />
+              <circle cx="6" cy="48" r="1.6" fill="#64748b" />
+            </g>
+            <rect x="108" y="96" width="64" height="24" rx="12" fill="#fbf3e1" stroke="#c39850" stroke-width="1.4" />
+            <text x="140" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="12" font-weight="800" fill="#5e3d1e">40 °C</text>
+          </svg>
+        `;
+      }
+
+      function getMoldSVG() {
+        return `
+          <svg viewBox="0 0 280 160" class="w-full max-w-[260px] h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.42)]">
+            <defs>
+              <pattern id="moldZigzag" width="20" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 8 L10 1 L20 8 L10 15 Z" fill="none" stroke="rgba(120, 72, 22, 0.55)" stroke-width="1.8" />
+              </pattern>
+              <clipPath id="moldClip">
+                <path d="M58 62 L58 122 C58 136 95 144 140 144 C185 144 222 136 222 122 L222 62 Z" />
+              </clipPath>
+            </defs>
+            <ellipse cx="140" cy="138" rx="92" ry="12" fill="rgba(0,0,0,0.38)" />
+            <path d="M58 62 L58 122 C58 136 95 144 140 144 C185 144 222 136 222 122 L222 62 Z" fill="#d9b26f" stroke="#8a5a26" stroke-width="2" />
+            <g clip-path="url(#moldClip)">
+              <rect x="54" y="58" width="172" height="90" fill="url(#moldZigzag)" />
+            </g>
+            <ellipse cx="140" cy="62" rx="82" ry="20" fill="#caa05a" stroke="#8a5a26" stroke-width="2" />
+            <ellipse cx="140" cy="62" rx="72" ry="15" fill="#fff7dd" />
+            <g fill="#f3e1a6" stroke="#d9be76" stroke-width="0.9">
+              <circle cx="106" cy="60" r="6" />
+              <circle cx="122" cy="57" r="7" />
+              <circle cx="139" cy="61" r="6.5" />
+              <circle cx="156" cy="58" r="7" />
+              <circle cx="172" cy="62" r="5.5" />
+              <circle cx="130" cy="65" r="5" />
+              <circle cx="150" cy="66" r="5" />
+            </g>
+            <rect x="96" y="96" width="88" height="24" rx="12" fill="#fbf3e1" stroke="#c39850" stroke-width="1.3" />
+            <text x="140" y="112" text-anchor="middle" font-family="Inter, sans-serif" font-size="10.5" font-weight="800" fill="#5e3d1e">ЭСПАРТА</text>
+          </svg>
+        `;
+      }
+
+      function getPressSVG() {
+        return `
+          <svg viewBox="0 0 280 160" class="w-full max-w-[260px] h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.42)]">
+            <rect x="52" y="128" width="176" height="14" rx="4" fill="#7c4a26" stroke="#472811" stroke-width="1.5" />
+            <rect x="64" y="26" width="12" height="106" rx="3" fill="#8f5a32" stroke="#472811" stroke-width="1.5" />
+            <rect x="204" y="26" width="12" height="106" rx="3" fill="#8f5a32" stroke="#472811" stroke-width="1.5" />
+            <rect x="56" y="20" width="168" height="12" rx="4" fill="#7c4a26" stroke="#472811" stroke-width="1.5" />
+            <rect x="134" y="32" width="12" height="36" fill="#94a3b8" stroke="#475569" stroke-width="1.2" />
+            <line x1="112" y1="16" x2="168" y2="16" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round" />
+            <rect x="82" y="64" width="116" height="12" rx="3" fill="#a86d3e" stroke="#472811" stroke-width="1.5" />
+            <rect x="86" y="76" width="108" height="52" rx="10" fill="#f2d68d" stroke="#a67930" stroke-width="1.6" />
+            <rect x="98" y="92" width="84" height="22" rx="11" fill="#fbf3e1" stroke="#c39850" stroke-width="1.2" />
+            <text x="140" y="106" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" font-weight="800" fill="#5e3d1e">3,5–4 ЧАСА</text>
+          </svg>
+        `;
+      }
+
+      function getBrineSVG() {
+        return `
+          <svg viewBox="0 0 280 160" class="w-full max-w-[260px] h-auto drop-shadow-[0_12px_16px_rgba(0,0,0,0.42)]">
+            <rect x="40" y="54" width="200" height="86" rx="14" fill="#1e4d5e" stroke="#6ea6b8" stroke-width="2" />
+            <path d="M44 68 Q90 58 140 68 T236 68 L236 132 Q236 138 228 138 L52 138 Q44 138 44 132 Z" fill="#2c7a91" opacity="0.82" />
+            <ellipse cx="140" cy="96" rx="68" ry="26" fill="#eed082" stroke="#b58a3c" stroke-width="1.6" />
+            <ellipse cx="140" cy="90" rx="64" ry="18" fill="#fae6ae" />
+            <g fill="rgba(220, 248, 255, 0.72)">
+              <circle class="brine-bubble" cx="84" cy="112" r="4" />
+              <circle class="brine-bubble delay-1" cx="196" cy="108" r="3.5" />
+              <circle class="brine-bubble delay-2" cx="102" cy="76" r="3" />
+              <circle class="brine-bubble delay-3" cx="176" cy="74" r="4.5" />
+            </g>
+            <rect x="96" y="80" width="88" height="22" rx="11" fill="#fbf3e1" stroke="#c39850" stroke-width="1.2" />
+            <text x="140" y="94" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#5e3d1e">20% РАССОЛ</text>
+          </svg>
+        `;
+      }
+
+      function getCellarCheeseSVG(opts) {
+        const uid = opts.id || 'main';
+        return `
+          <svg viewBox="0 0 280 156" class="w-full max-w-[260px] h-auto drop-shadow-[0_14px_18px_rgba(0,0,0,0.48)]">
+            <defs>
+              <radialGradient id="top-${uid}" cx="42%" cy="38%" r="65%">
+                <stop offset="0%" stop-color="${opts.topStart}" />
+                <stop offset="65%" stop-color="${opts.topMid}" />
+                <stop offset="100%" stop-color="${opts.topEnd}" />
+              </radialGradient>
+              <linearGradient id="side-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="${opts.sideLeft}" />
+                <stop offset="50%" stop-color="${opts.sideCenter}" />
+                <stop offset="100%" stop-color="${opts.sideRight}" />
+              </linearGradient>
+              <pattern id="pleita-${uid}" width="18" height="16" patternUnits="userSpaceOnUse">
+                <path d="M0 8 L9 0 L18 8 L9 16 Z" fill="none" stroke="rgba(68, 36, 10, ${opts.pleitaOpacity})" stroke-width="1.5" />
+              </pattern>
+              <clipPath id="clip-${uid}">
+                <path d="M48 64 L48 118 C48 134 89 144 140 144 C191 144 232 134 232 118 L232 64 Z" />
+              </clipPath>
+            </defs>
+            <ellipse cx="140" cy="138" rx="100" ry="12" fill="rgba(0,0,0,0.34)" />
+            <path d="M48 64 L48 118 C48 134 89 144 140 144 C191 144 232 134 232 118 L232 64 Z" fill="url(#side-${uid})" />
+            <g clip-path="url(#clip-${uid})">
+              <rect x="44" y="60" width="192" height="88" fill="url(#pleita-${uid})" />
+            </g>
+            <ellipse cx="140" cy="64" rx="92" ry="24" fill="url(#top-${uid})" stroke="${opts.sideRight}" stroke-width="1.5" />
+            <ellipse cx="140" cy="64" rx="84" ry="19" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.2" />
+            <g opacity="${opts.specksOpacity}" fill="#5c330d">
+              <circle cx="96" cy="62" r="1.4" />
+              <circle cx="118" cy="56" r="1.1" />
+              <circle cx="152" cy="66" r="1.3" />
+              <circle cx="178" cy="60" r="1.2" />
+              <circle cx="134" cy="72" r="1.0" />
+            </g>
+            <rect x="86" y="102" width="108" height="22" rx="11" fill="#fdf6e6" stroke="${opts.sideRight}" stroke-width="1.2" />
+            <text x="140" y="116" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" font-weight="800" fill="#4f2f12">${opts.label}</text>
+          </svg>
+        `;
+      }
+
+      // --- 8 этапов игры с бодрой прогрессией сложности ---
+      const STAGES = [
+        {
+          category: 'Сыроварня',
+          title: '1. Нагрев молока (35 °C)',
+          desc: 'Молоко нагревают и охлаждают до 35 °C перед внесением закваски и сычужного фермента.',
+          zoneLeft: 38,
+          zoneWidth: 24,
+          zoneMode: 'static',
+          zoneSpeed: 0,
+          speed: 95,
+          behavior: 'steady',
+          sceneClass: '',
+          showShelf: false,
+          render: getMilkPotSVG
+        },
+        {
+          category: 'Сыроварня',
+          title: '2. Второй нагрев и сгусток (40 °C)',
+          desc: 'Сгусток режут на кубики (1–1,5 см) и прогревают до 40 °C, чтобы зерно уплотнилось и отдало сыворотку.',
+          zoneLeft: 39,
+          zoneWidth: 22,
+          zoneMode: 'bounce',
+          zoneSpeed: 35,
+          speed: 115,
+          behavior: 'steady',
+          sceneClass: '',
+          showShelf: false,
+          render: getCurdSVG
+        },
+        {
+          category: 'Сыроварня',
+          title: '3. Формование и узор «эспарта»',
+          desc: 'Зерно раскладывают в формы; традиционный зигзагообразный узор исторически давали корзины из травы эспарто.',
+          zoneLeft: 40,
+          zoneWidth: 20,
+          zoneMode: 'bounce',
+          zoneSpeed: 48,
+          speed: 130,
+          behavior: 'steady',
+          sceneClass: '',
+          showShelf: false,
+          render: getMoldSVG
+        },
+        {
+          category: 'Сыроварня',
+          title: '4. Прессование',
+          desc: 'После короткого самопрессования головку прессуют около 3,5–4 часов с постепенным увеличением нагрузки.',
+          zoneLeft: 41,
+          zoneWidth: 18,
+          zoneMode: 'static',
+          zoneSpeed: 0,
+          speed: 140,
+          behavior: 'burstSlow',
+          burstMin: 0.5,
+          burstMax: 0.95,
+          sceneClass: '',
+          showShelf: false,
+          render: getPressSVG
+        },
+        {
+          category: 'Сыроварня',
+          title: '5. Посол в рассоле',
+          desc: 'Сыр просаливается в 20% рассоле, чтобы сформировать корочку и будущий вкус.',
+          zoneLeft: 41,
+          zoneWidth: 17,
+          zoneMode: 'chaotic',
+          zoneSpeed: 60,
+          zoneRevMin: 0.8,
+          zoneRevMax: 1.6,
+          speed: 150,
+          behavior: 'steady',
+          sceneClass: 'brine-scene',
+          showShelf: false,
+          render: getBrineSVG
+        },
+        {
+          category: 'Погреб',
+          title: '6. Выдержка: Semicurado (от 30 дней)',
+          desc: 'Полувыдержанный манчего: цвет становится теплее и золотистее, а рельеф «ёлочкой» — ярче.',
+          zoneLeft: 42,
+          zoneWidth: 16,
+          zoneMode: 'static',
+          zoneSpeed: 0,
+          speed: 165,
+          behavior: 'chaotic',
+          reverseMin: 0.65,
+          reverseMax: 1.3,
+          sceneClass: 'cellar-glow',
+          showShelf: true,
+          render: function () {
+            return getCellarCheeseSVG({
+              id: 'semi',
+              label: 'SEMICURADO',
+              topStart: '#fff2c2',
+              topMid: '#f2cb68',
+              topEnd: '#d99e36',
+              sideLeft: '#c98e35',
+              sideCenter: '#e4af4b',
+              sideRight: '#b07827',
+              pleitaOpacity: 0.72,
+              specksOpacity: 0.28
+            });
+          }
+        },
+        {
+          category: 'Погреб',
+          title: '7. Выдержка: Curado (от 3 месяцев)',
+          desc: 'Выдержанный манчего: более глубокий янтарный оттенок, плотная текстура и насыщенный вкус.',
+          zoneLeft: 42,
+          zoneWidth: 15,
+          zoneMode: 'bounce',
+          zoneSpeed: 68,
+          speed: 175,
+          behavior: 'chaotic',
+          reverseMin: 0.6,
+          reverseMax: 1.25,
+          sceneClass: 'cellar-glow',
+          showShelf: true,
+          render: function () {
+            return getCellarCheeseSVG({
+              id: 'curado',
+              label: 'CURADO',
+              topStart: '#f5cb70',
+              topMid: '#dc9630',
+              topEnd: '#b86f1c',
+              sideLeft: '#9f5c17',
+              sideCenter: '#cb8224',
+              sideRight: '#874b11',
+              pleitaOpacity: 0.88,
+              specksOpacity: 0.44
+            });
+          }
+        },
+        {
+          category: 'Погреб',
+          title: '8. Выдержка: Viejo (от 6 месяцев)',
+          desc: 'Старый выдержанный манчего: тёмно-охристая корочка, яркий вкус и крошливая текстура.',
+          zoneLeft: 43,
+          zoneWidth: 13,
+          zoneMode: 'chaotic',
+          zoneSpeed: 80,
+          zoneRevMin: 0.55,
+          zoneRevMax: 1.15,
+          speed: 190,
+          behavior: 'chaotic',
+          reverseMin: 0.55,
+          reverseMax: 1.15,
+          sceneClass: 'cellar-glow',
+          showShelf: true,
+          render: function () {
+            return getCellarCheeseSVG({
+              id: 'viejo',
+              label: 'VIEJO',
+              topStart: '#dfa64f',
+              topMid: '#b56e20',
+              topEnd: '#7d4410',
+              sideLeft: '#6e3a0e',
+              sideCenter: '#9d5916',
+              sideRight: '#572c08',
+              pleitaOpacity: 0.98,
+              specksOpacity: 0.65
+            });
+          }
+        }
+      ];
+
+      // --- DOM элементы ---
+      const introScreen = document.getElementById('intro-screen');
+      const startBtn = document.getElementById('start-btn');
+      const gameScreen = document.getElementById('game-screen');
+      const endScreen = document.getElementById('end-screen');
+      const restartBtn = document.getElementById('restart-btn');
+
+      const stepCounter = document.getElementById('step-counter');
+      const stepCategory = document.getElementById('step-category');
+      const progressBar = document.getElementById('progress-bar');
+
+      const sceneFrame = document.getElementById('scene-frame');
+      const stageIllustration = document.getElementById('stage-illustration');
+      const shelfContainer = document.getElementById('shelf-container');
+      const sparklesLayer = document.getElementById('sparkles-layer');
+
+      const stageTitle = document.getElementById('stage-title');
+      const stageDesc = document.getElementById('stage-desc');
+      const timingTrack = document.getElementById('timing-track');
+      const targetZone = document.getElementById('target-zone');
+      const sliderMarker = document.getElementById('slider-marker');
+      const feedbackText = document.getElementById('feedback-text');
+
+      const stopBtn = document.getElementById('stop-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const retryBtn = document.getElementById('retry-btn');
+      const victoryCheese = document.getElementById('victory-cheese');
+
+      // --- Состояние игры ---
+      let currentStageIndex = 0;
+      let sliderPos = 10;
+      let currentZoneLeft = 38;
+      let direction = 1;
+      let zoneDirection = 1;
+      let zoneReverseTimer = 1.0;
+      let state = 'intro'; // 'intro' | 'running' | 'hit' | 'miss' | 'victory'
+      let lastTime = 0;
+      let reverseTimer = 1.0;
+      let speedMultiplier = 1;
+      let burstTimer = 0;
+      let isFastBurst = false;
+      let rafId = null;
+
+      function spawnSparkles(count) {
+        const colors = ['#fde047', '#fbbf24', '#fffbeb', '#86efac'];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('span');
+          el.className = 'sparkle';
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 56 + Math.random() * 52;
+          el.style.left = '50%';
+          el.style.top = '48%';
+          el.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+          el.style.setProperty('--dy', `${Math.sin(angle) * dist - 14}px`);
+          el.style.background = colors[i % colors.length];
+          el.style.clipPath = 'polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%)';
+          sparklesLayer.appendChild(el);
+          setTimeout(function () { el.remove(); }, 900);
+        }
+      }
+
+      function loadStage(index) {
+        currentStageIndex = index;
+        const stage = STAGES[index];
+        state = 'running';
+        speedMultiplier = 1;
+        isFastBurst = false;
+        burstTimer = stage.burstMin
+          ? stage.burstMin + Math.random() * (stage.burstMax - stage.burstMin)
+          : 0.8;
+        reverseTimer = (stage.reverseMin || 0.7) + Math.random() * ((stage.reverseMax || 1.3) - (stage.reverseMin || 0.7));
+        zoneDirection = Math.random() < 0.5 ? 1 : -1;
+        zoneReverseTimer = (stage.zoneRevMin || 0.8) + Math.random() * ((stage.zoneRevMax || 1.6) - (stage.zoneRevMin || 0.8));
+
+        introScreen.classList.add('hidden');
+        endScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+
+        stepCounter.textContent = `Шаг ${index + 1} из ${STAGES.length}`;
+        stepCategory.textContent = stage.category;
+        progressBar.style.width = `${Math.round(((index + 1) / STAGES.length) * 100)}%`;
+
+        sceneFrame.className = `scene-window rounded-2xl p-4 sm:p-6 mb-4 flex flex-col items-center justify-center min-h-[210px] sm:min-h-[235px] overflow-hidden ${stage.sceneClass}`;
+        stageIllustration.innerHTML = stage.render();
+        shelfContainer.classList.toggle('hidden', !stage.showShelf);
+
+        stageTitle.textContent = stage.title;
+        stageDesc.textContent = stage.desc;
+
+        currentZoneLeft = stage.zoneLeft;
+        targetZone.style.left = `${currentZoneLeft}%`;
+        targetZone.style.width = `${stage.zoneWidth}%`;
+
+        sliderPos = 6 + Math.random() * 14;
+        direction = 1;
+        sliderMarker.style.left = `${sliderPos}%`;
+
+        feedbackText.textContent = 'Останови бегунок в зелёной зоне!';
+        feedbackText.className = 'text-sm sm:text-base font-semibold text-[#6c4f37]';
+
+        stopBtn.classList.remove('hidden');
+        nextBtn.classList.add('hidden');
+        retryBtn.classList.add('hidden');
+      }
+
+      function showVictory() {
+        state = 'victory';
+        gameScreen.classList.add('hidden');
+        endScreen.classList.remove('hidden');
+
+        victoryCheese.innerHTML = getCellarCheeseSVG({
+          id: 'final',
+          label: 'QUESO MANCHEGO',
+          topStart: '#f8d27d',
+          topMid: '#dd9832',
+          topEnd: '#b46918',
+          sideLeft: '#9a5916',
+          sideCenter: '#c98024',
+          sideRight: '#834910',
+          pleitaOpacity: 0.96,
+          specksOpacity: 0.52
+        });
+      }
+
+      function checkStop() {
+        if (state !== 'running') return;
+        const stage = STAGES[currentStageIndex];
+        const start = currentZoneLeft;
+        const end = currentZoneLeft + stage.zoneWidth;
+
+        if (sliderPos >= start && sliderPos <= end) {
+          state = 'hit';
+          stageIllustration.classList.remove('pop-scale');
+          void stageIllustration.offsetWidth;
+          stageIllustration.classList.add('pop-scale');
+          spawnSparkles(12);
+
+          stopBtn.classList.add('hidden');
+          retryBtn.classList.add('hidden');
+
+          feedbackText.textContent = 'Отлично!';
+          feedbackText.className = 'text-sm sm:text-base font-bold text-emerald-700 fade-slide';
+
+          if (currentStageIndex < STAGES.length - 1) {
+            nextBtn.textContent = 'Следующий этап →';
+          } else {
+            nextBtn.textContent = 'Завершить';
+          }
+          nextBtn.classList.remove('hidden');
+        } else {
+          state = 'miss';
+          stopBtn.classList.add('hidden');
+          nextBtn.classList.add('hidden');
+          retryBtn.classList.remove('hidden');
+
+          feedbackText.textContent = 'Мимо — попробуй ещё раз';
+          feedbackText.className = 'text-sm sm:text-base font-bold text-[#9b3f1d] fade-slide';
+        }
+      }
+
+      function loop(timestamp) {
+        if (!lastTime) lastTime = timestamp;
+        const dt = Math.min((timestamp - lastTime) / 1000, 0.05);
+        lastTime = timestamp;
+
+        if (state === 'running') {
+          const stage = STAGES[currentStageIndex];
+
+          // Движение зелёной зоны
+          if (stage.zoneMode === 'bounce' || stage.zoneMode === 'chaotic') {
+            if (stage.zoneMode === 'chaotic') {
+              zoneReverseTimer -= dt;
+              if (zoneReverseTimer <= 0) {
+                zoneDirection *= -1;
+                zoneReverseTimer = stage.zoneRevMin + Math.random() * (stage.zoneRevMax - stage.zoneRevMin);
+              }
+            }
+            const minZoneLeft = 6;
+            const maxZoneLeft = 94 - stage.zoneWidth;
+            currentZoneLeft += zoneDirection * stage.zoneSpeed * dt;
+            if (currentZoneLeft >= maxZoneLeft) {
+              currentZoneLeft = maxZoneLeft;
+              zoneDirection = -1;
+            } else if (currentZoneLeft <= minZoneLeft) {
+              currentZoneLeft = minZoneLeft;
+              zoneDirection = 1;
+            }
+            targetZone.style.left = `${currentZoneLeft}%`;
+          }
+
+          // Движение бегунка
+          let stepSpeed = stage.speed;
+
+          if (stage.behavior === 'burstSlow') {
+            burstTimer -= dt;
+            if (burstTimer <= 0) {
+              isFastBurst = !isFastBurst;
+              speedMultiplier = isFastBurst ? 1.42 : 0.56;
+              burstTimer = stage.burstMin + Math.random() * (stage.burstMax - stage.burstMin);
+            }
+            stepSpeed = stage.speed * speedMultiplier;
+          } else if (stage.behavior === 'chaotic') {
+            reverseTimer -= dt;
+            if (reverseTimer <= 0 && sliderPos > 10 && sliderPos < 90) {
+              direction *= -1;
+              reverseTimer = stage.reverseMin + Math.random() * (stage.reverseMax - stage.reverseMin);
+            }
+          }
+
+          sliderPos += direction * stepSpeed * dt;
+          if (sliderPos >= 98) {
+            sliderPos = 98;
+            direction = -1;
+          } else if (sliderPos <= 2) {
+            sliderPos = 2;
+            direction = 1;
+          }
+          sliderMarker.style.left = `${sliderPos}%`;
+        }
+
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function startGame() {
+        lastTime = 0;
+        loadStage(0);
+        if (!rafId) {
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      // --- Обработчики событий ---
+      startBtn.addEventListener('click', startGame);
+      stopBtn.addEventListener('click', checkStop);
+      timingTrack.addEventListener('click', checkStop);
+
+      nextBtn.addEventListener('click', function () {
+        if (currentStageIndex < STAGES.length - 1) {
+          loadStage(currentStageIndex + 1);
+        } else {
+          showVictory();
+        }
+      });
+
+      retryBtn.addEventListener('click', function () {
+        loadStage(currentStageIndex);
+      });
+
+      restartBtn.addEventListener('click', startGame);
+
+      window.addEventListener('keydown', function (e) {
+        if (e.code === 'Space') {
+          e.preventDefault();
+          if (state === 'intro') startGame();
+          else if (state === 'running') checkStop();
+          else if (state === 'hit') nextBtn.click();
+          else if (state === 'miss') retryBtn.click();
+        }
+      });
+
+      rafId = requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>
